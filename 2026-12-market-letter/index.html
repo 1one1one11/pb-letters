@@ -14,12 +14,15 @@ figure{margin:25px 0}figure img{width:100%;height:auto;display:block}.table-scro
   .turnover th { white-space: normal; word-break: keep-all; }
 }
 .statement-quote {
-  margin: 28px auto;
-  font-size: clamp(22px, 3.6vw, 28px);
+  container-type: inline-size;
+  margin: 28px 0;
   text-align: center;
   line-height: 1.5;
-  word-break: keep-all;
-  text-wrap: balance;
+}
+.statement-quote strong {
+  font-size: 3cqw;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 .statement { margin: 0 0 24px; border: 1px solid var(--line); border-radius: 14px; }
 .statement summary { cursor: pointer; padding: 14px 18px; color: var(--deep); font-weight: 700; }
@@ -60,6 +63,36 @@ figure{margin:25px 0}figure img{width:100%;height:auto;display:block}.table-scro
 <p>한국 시장에는 반가운 소식도 있었습니다. 11월 26일 발표된 자본시장대전환위원회에는 우리 자본시장을 조금 더 나은 시장으로 바꾸겠다는 의지가 담겨 있다고 생각합니다. 주가 누르기 방지법과 의무공개매수제도를 두고는 여전히 논란이 있습니다. 아쉬움은 있지만, 이런 쟁점들이 수면 위로 올라와 예전처럼 깜깜이로 넘어가기 어려워졌다는 점도 눈여겨보고 싶습니다. 그만큼 우리 시장의 인식과 수준이 높아진 결과라고 생각합니다.</p>
 <p>위원장을 맡은 김용범 메리츠금융지주 부회장에 대해서는 꼭 한번 찾아보셨으면 합니다. 아래에 참고하실 만한 영상과 위원장으로서 낸 첫 입장문을 첨부합니다. 입장문에는 이런 문장이 있습니다.</p>
 <blockquote class="statement-quote"><strong>“자본시장 헌법 제1조는 ‘대주주 1주 가치 = 일반주주 1주의 가치’입니다.”</strong></blockquote>
+<script>
+{
+  const quote = document.querySelector('.statement-quote');
+  const text = quote.querySelector('strong');
+  const range = document.createRange();
+  range.selectNodeContents(text);
+  function fitQuote() {
+    const available = quote.clientWidth - 2;
+    if (available <= 0) return;
+    let low = 0;
+    let high = available;
+    while (high - low > 0.05) {
+      const size = (low + high) / 2;
+      text.style.fontSize = size + 'px';
+      if (range.getBoundingClientRect().width <= available) low = size;
+      else high = size;
+    }
+    text.style.fontSize = low + 'px';
+  }
+  let lastWidth = 0;
+  new ResizeObserver(() => {
+    if (quote.clientWidth !== lastWidth) {
+      lastWidth = quote.clientWidth;
+      fitQuote();
+    }
+  }).observe(quote);
+  fitQuote();
+  document.fonts.ready.then(fitQuote);
+}
+</script>
 <details class="statement" id="committee-statement">
 <summary>김용범 위원장 입장문 첫 페이지 보기 <span class="when-closed">누르면 펼쳐집니다</span><span class="when-open">다시 누르면 접힙니다</span></summary>
 <figure><a href="assets/committee-statement-page-1.png"><img src="assets/committee-statement-page-1.png" alt="김용범 자본시장대전환위원회 위원장 입장문 첫 페이지" width="1109" height="1522"></a></figure>
