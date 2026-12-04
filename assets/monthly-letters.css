@@ -1,0 +1,73 @@
+/* Shared presentation for monthly market and pension letters */
+:root {
+  --series-blue: #1253a1;
+  --series-heading: #15365d;
+  --series-muted: #52647b;
+  --series-rule: #d7e2f0;
+}
+.topbar { height: 5px; background: var(--series-blue); }
+header { background: white; }
+.issue-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; line-height: 1.45; }
+.issue-meta strong { color: var(--series-blue); font-size: 15px; }
+.issue-meta span { color: var(--series-muted); font-size: 13px; }
+header .subtitle { margin-top: 8px; }
+header .summary {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 0;
+  margin: 22px 0 0; padding: 16px 0; background: #f2f6fc; border-radius: 14px;
+}
+header .summary .card { min-height: 0; padding: 0 20px; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+header .summary .card + .card { border-inline-start: 1px solid var(--series-rule); }
+header .summary b { color: var(--series-heading); font-size: 15px; margin: 0 0 5px; }
+header .summary span { color: var(--series-muted); font-size: 14px; line-height: 1.55; }
+main p.data-note { font-size: 13px; font-weight: 400; color: var(--series-muted); margin: 6px 0 12px; line-height: 1.5; }
+main .clean-table .pos, main .turnover .up { color: #b52135; }
+main .clean-table .neg, main .turnover .down { color: #1955a6; }
+@media screen {
+  body { background: #f3f6fa; }
+  .wrap { max-width: 980px; padding: 34px 18px 60px; }
+  header { padding: 32px 48px 26px; }
+  header h1 { font-size: 38px; line-height: 1.25; margin: 0; }
+  main { padding: 32px 48px 40px; background: white; }
+  main > p, main .greeting { font-size: 17px; line-height: 1.72; margin: 0 0 20px; }
+  main h2 { font-size: 24px; color: var(--series-heading); line-height: 1.4; letter-spacing: -.04em; }
+  main > h2 { margin: 36px 0 14px; }
+  .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; }
+  .actions .btn, .actions button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin: 0; padding: 9px 15px; border: 1px solid var(--series-rule); border-radius: 999px; background: white; color: var(--series-heading); font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .actions button.primary { background: var(--series-blue); border-color: var(--series-blue); color: white; }
+  .actions :focus-visible { outline: 2px solid var(--series-blue); outline-offset: 3px; }
+}
+@media screen and (max-width: 760px) {
+  .wrap { padding: 12px 8px 32px; }
+  header, main { padding: 24px 18px; }
+  header h1 { font-size: 28px; }
+  .issue-meta strong { font-size: 14px; }
+  .issue-meta span { font-size: 12px; }
+  header .summary { display: block; padding: 3px 14px; margin-top: 18px; }
+  header .summary .card { padding: 11px 0; }
+  header .summary .card + .card { border-inline-start: 0; border-top: 1px solid var(--series-rule); }
+  main > p, main .greeting { font-size: 16px; margin-bottom: 18px; }
+  main h2 { font-size: 22px; }
+  .actions .btn, .actions button { padding-inline: 12px; }
+}
+@media print {
+  .actions { display: none; }
+  .issue-meta, header .summary { break-inside: avoid; }
+}
+@media print {
+  /* The screen-fit quote otherwise keeps the wider desktop font in the PDF. */
+  .statement-quote strong { font-size: 15pt !important; }
+}
+.series-returns { width: 100%; min-width: 620px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.series-returns td, .series-returns th { text-align: right; padding: 9px 10px; font-size: 14px; border-bottom: 1px solid var(--series-rule); }
+.series-returns th:first-child { text-align: left; }
+.series-returns thead { color: var(--series-heading); background: #f2f6fc; }
+.series-returns tbody th { font-weight: 550; }
+.series-returns .up { color: #b52135; }
+.series-returns .down { color: #1955a6; }
+.returns-source { margin: 8px 0 20px; color: var(--series-muted); font-size: 14px; }
+.returns-source summary { cursor: pointer; }
+@media print {
+  .series-returns { min-width: 0; }
+  .series-returns th, .series-returns td { padding: 4px 6px; font-size: 9pt; }
+  .returns-source { display: none; }
+}

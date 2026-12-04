@@ -29,15 +29,15 @@
     @media(max-width:760px){.data-section{padding:18px;margin-left:-2px;margin-right:-2px}.clean-table{min-width:720px}.clean-table th,.clean-table td{font-size:12.5px;padding:9px 10px}}
     @media print{@page{size:A4;margin:12mm}.summary{grid-template-columns:repeat(3,1fr)!important}.metric-row{grid-template-columns:repeat(4,1fr)!important}.links,.source-links{grid-template-columns:1fr 1fr!important}h2,h3{break-after:avoid;page-break-after:avoid}.lead,.summary,.metric-row,.fund-list,.links,.link-card,.source-box,.closing-card{break-inside:avoid;page-break-inside:avoid}.data-section{break-inside:auto;padding:14px;margin:18px 0}.data-card{break-inside:avoid;page-break-inside:avoid;margin:12px 0}.data-card h3{padding:12px 14px 3px}.data-card .table-desc{padding:0 14px 10px}.clean-table{min-width:0}.table-wrap{overflow:visible}.clean-table th,.clean-table td{font-size:10.2px;padding:5.5px 6px}.tag-row span{font-size:10.5px;padding:4px 7px}.data-note{font-size:10.5px}.source-links a{font-size:12px;padding:9px 10px}.closing-card{margin-top:18px;padding:16px 18px}}
   </style>
-<style>@media print{footer{break-inside:avoid;page-break-inside:avoid}.closing-card p{margin-bottom:10px}.source-box p{margin-bottom:12px}}</style></head>
+<style>@media print{footer{break-inside:avoid;page-break-inside:avoid}.closing-card p{margin-bottom:10px}.source-box p{margin-bottom:12px}}</style><link rel="stylesheet" href="../assets/monthly-letters.css"/>
+</head>
 <body>
 <div class="wrap">
 <article class="letter">
 <div class="topbar"></div>
 <header>
-<div class="brand-row"><div class="date">2026년 12월<br/>서인원 드림</div></div>
-<p class="eyebrow">Retirement Pension Monthly Letter</p>
-<h1>26년 12월 퇴직연금 레터</h1>
+<div class="issue-meta"><strong>퇴직연금 레터</strong><span><time datetime="2026-12-04">2026년 12월 4일</time> · 서인원</span></div>
+<h1>12월 퇴직연금 레터</h1>
 <p class="subtitle">더 나빠질 가능성은 낮다</p>
 <div aria-label="핵심 요약" class="summary">
 <div class="card"><b>현금성 자산</b><span>퇴직연금 DC/IRP 현금성 자산은 현재 연 3.23% 수준으로 매일 이자가 붙습니다.</span></div>
@@ -53,8 +53,9 @@
 </footer>
 </article>
 <div class="actions">
-<button class="primary" onclick="window.print()">인쇄 / PDF 저장</button>
-<button onclick="navigator.clipboard &amp;&amp; navigator.clipboard.writeText(location.href)">URL 복사</button>
+<a class="btn" href="../retirement-pension-monthly/" aria-label="퇴직연금 레터 아카이브">아카이브</a>
+<button type="button" class="primary" onclick="window.print()">인쇄/PDF 저장</button>
+<button type="button" onclick="navigator.clipboard.writeText(location.origin + location.pathname).then(() => this.textContent = '복사 완료').catch(() => this.textContent = '주소창에서 복사')">URL 복사</button>
 </div>
 </div>
 </body>
