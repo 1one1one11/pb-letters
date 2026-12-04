@@ -71,3 +71,16 @@ main .clean-table .neg, main .turnover .down { color: #1955a6; }
   .series-returns th, .series-returns td { padding: 4px 6px; font-size: 9pt; }
   .returns-source { display: none; }
 }
+
+/* Monthly return tables share the source table's sky-blue heading row. */
+table[data-return-table] thead th {
+  background: #eaf3ff;
+  color: var(--series-heading);
+}
+table[data-return-table] tbody tr > :first-child {
+  background: white;
+}
+table[data-return-table] {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
